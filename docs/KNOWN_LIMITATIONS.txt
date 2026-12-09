@@ -1,0 +1,45 @@
+========================================================================
+   REDRAGON K617 FIZZ — MOVIE MODE: KNOWN LIMITATIONS
+========================================================================
+
+1. HARDWARE DRM VIDEO STREAMING (NETFLIX / PRIME VIDEO / DISNEY+ / HOTSTAR)
+   - Protected video players and Chromium/Edge DRM pipelines use Windows
+     hardware-protected surfaces (PlayReady / Widevine L1) that deliberately
+     block DXGI Desktop Duplication and GDI screen capture.
+   - During DRM playback, captured frames return black or protected frames.
+   - K617 Movie Mode detects sustained DRM black-out and switches safely
+     into low-brightness / dimmed hold instead of flashing erratic black frames.
+   - Non-DRM playback (YouTube, local files in VLC/MPV, Plex web/desktop
+     without Widevine L1, Firefox software-decoded video, games, and normal
+     desktop apps) captures normally.
+
+2. EXCLUSIVE FULLSCREEN GAMES / PROTECTED ANTI-CHEAT OVERLAYS
+   - Most modern games run cleanly in Borderless Windowed mode under DXGI
+     Desktop Duplication. Classic exclusive-fullscreen D3D9/D3D11 or
+     kernel-level anti-cheat overlays may momentarily return DXGI access loss
+     or black frames; the capturer automatically falls back or recovers on
+     desktop return.
+
+3. COEXISTENCE WITH OFFICIAL REDRAGON SOFTWARE (KeyboardDrv.exe)
+   - Both K617 Movie Mode and the official Redragon software communicate with
+     the same USB HID vendor collections (VID 0x258A / PID 0x0049).
+   - K617 Movie Mode never patches, modifies, or interferes with the official
+     Redragon installation, and safely refuses to start if KeyboardDrv.exe
+     holds its active mutex so two writers never collide on USB HID.
+   - Close the official Redragon tray/app before activating Movie Mode; your
+     saved hardware lighting profile (0xB6) is snapshotted cleanly in RAM and
+     restored on exit/toggle-off.
+
+4. USB WIRED HID INTERFACE REQUIREMENT
+   - Lighting control targets the Redragon K617 Fizz wired USB HID vendor
+     interface (UsagePage 0xFF00: COL05 6-byte commands, COL06 1032-byte
+     profile read/restore, COL08 382-byte volatile RGB streaming).
+   - Other keyboard models or wireless receivers with different VID/PID or
+     report descriptors are not targeted by this release.
+
+5. UAC PROMPTS, LOCK SCREEN & NON-INTERACTIVE DESKTOP SESSIONS
+   - Windows isolates secure desktops (UAC prompts, Ctrl+Alt+Del, Windows Lock
+     Screen) from DXGI/GDI user capture. Movie Mode detects ACCESS_DENIED and
+     waits safely until the user desktop becomes active again.
+
+========================================================================

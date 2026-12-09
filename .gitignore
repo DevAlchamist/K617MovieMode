@@ -1,0 +1,27 @@
+@'
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.bak
+
+.venv/
+venv/
+env/
+
+build/
+dist/
+*.spec.bak
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Keep downloadable executables in GitHub Releases, not source history
+release/*.exe
+release/portable/*.exe
+
+# Local user settings and runtime data
+settings.json
+'@ | Set-Content -Encoding utf8 .gitignore

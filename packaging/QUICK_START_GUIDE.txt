@@ -1,0 +1,61 @@
+========================================================================
+   REDRAGON K617 FIZZ — MOVIE MODE (QUICK START GUIDE)
+========================================================================
+
+Installation is complete! K617 Movie Mode is now installed, added to
+Windows Startup (runs minimized in your system tray when your PC boots),
+and already running in the background.
+
+------------------------------------------------------------------------
+YOU JUST HAVE TO DO THIS TO USE IT:
+------------------------------------------------------------------------
+
+1. CONNECT YOUR KEYBOARD VIA USB
+   - Make sure your Redragon K617 Fizz (wired USB) is plugged in.
+   - If you also use the official Redragon software, close its window/
+     background app first before turning Movie Mode ON (both cannot control
+     the keyboard LEDs at the same time). Your saved Redragon profiles are
+     NEVER modified or erased.
+
+2. TOGGLE MOVIE MODE ON OR OFF ANYTIME
+   - Press  Ctrl + Alt + M  anywhere on your PC to switch Movie Mode
+     ON or OFF instantly.
+   - Or click the glowing keyboard icon in your Windows System Tray
+     (bottom-right taskbar near the clock) to open the control panel
+     or toggle Movie Mode directly.
+
+3. PLAY A VIDEO OR GAME & ADJUST YOUR VIBE
+   - Open YouTube, VLC, Plex, local movies, or games on your main monitor.
+   - Open the K617 Movie Mode window from the system tray to tweak:
+     * Brightness (ceiling & Auto-Brightness)
+     * Colour Sensitivity & Intensity
+     * Transition Smoothness (fast gaming flash vs. smooth cinema fade)
+     * FPS (10-24 FPS) and Target Monitor
+     * Global Toggle Shortcut (default: Ctrl+Alt+M)
+
+4. AUTOMATIC SAFETY & LIGHTING RESTORATION
+   - Every frame is streamed safely using volatile RAM updates only
+     (COL08 / 382-byte packets). Flash memory is NEVER written.
+   - Whenever you press Ctrl+Alt+M to turn Movie Mode OFF, click
+     "Turn OFF" or "Exit & Restore Lighting" (or shut down Windows),
+     your original Redragon keyboard lighting profile is restored.
+
+------------------------------------------------------------------------
+IMPORTANT KNOWN LIMITATION (DRM STREAMING)
+------------------------------------------------------------------------
+Streaming services that enforce hardware DRM (such as Netflix in Edge/
+dedicated app, Prime Video, Disney+, Hotstar) block Windows screen
+capture (frames turn black for privacy protection). During DRM playback,
+the keyboard safely dims or holds previous ambient state instead of
+flickering. Standard browser video, YouTube, VLC, MPV, and games capture
+normally.
+
+------------------------------------------------------------------------
+WHERE FILES & SETTINGS ARE STORED
+------------------------------------------------------------------------
+- App Folder : %LOCALAPPDATA%\Programs\K617MovieMode
+- Settings   : %LOCALAPPDATA%\K617MovieMode\settings.json
+- Uninstall  : Windows Settings -> Apps -> Installed Apps -> K617 Movie Mode
+               OR run Uninstall_K617MovieMode.exe in the App Folder.
+
+========================================================================

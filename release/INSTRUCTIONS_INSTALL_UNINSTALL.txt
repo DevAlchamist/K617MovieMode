@@ -1,0 +1,87 @@
+========================================================================
+   REDRAGON K617 FIZZ — MOVIE MODE
+   INSTALLATION & UNINSTALLATION GUIDE
+========================================================================
+
+CONTENTS OF THE RELEASE FOLDER
+------------------------------------------------------------------------
+- K617MovieMode_Setup.exe
+    Recommended one-click Windows installer. Automatically checks your
+    Redragon K617 Fizz keyboard & Windows prerequisites, installs the app
+    and uninstaller, registers automatic Windows startup (--minimized),
+    creates Start Menu and Desktop shortcuts, starts K617 Movie Mode in
+    the system tray, and opens QUICK_START_GUIDE.txt in Notepad.
+
+- portable\K617MovieMode.exe
+    Standalone portable Windows executable (zero registry changes or
+    startup entry enabled by default). Settings are stored strictly in
+    %LOCALAPPDATA%\K617MovieMode\settings.json.
+
+- portable\Uninstall_K617MovieMode.exe
+    Standalone uninstaller (also installed alongside the app and
+    registered in Windows Settings -> Apps -> Installed Apps).
+
+- QUICK_START_GUIDE.txt
+    User quick-start manual opened automatically in Notepad after setup.
+
+- KNOWN_LIMITATIONS.txt
+    DRM capture behavior, exclusive-fullscreen notes, and USB HID scope.
+
+- FINAL_TEST_REPORT.md
+    Verification results recorded from the packaged build and source tests.
+
+------------------------------------------------------------------------
+OPTION A: ONE-CLICK INSTALLATION (RECOMMENDED)
+------------------------------------------------------------------------
+1. Double-click `K617MovieMode_Setup.exe`.
+   (No Administrator UAC elevation is required — installs cleanly into
+   your user profile at %LOCALAPPDATA%\Programs\K617MovieMode.)
+2. Setup automatically:
+   - Probes USB HID for Redragon K617 Fizz (VID 0x258A / PID 0x0049)
+     and checks COL05/COL06/COL08 interface readiness.
+   - Verifies Windows 10/11 HID, D3D11/DXGI, and GDI runtime DLLs and
+     active display monitors.
+   - Copies K617MovieMode.exe, Uninstall_K617MovieMode.exe, and docs
+     to %LOCALAPPDATA%\Programs\K617MovieMode\.
+   - Configures %LOCALAPPDATA%\K617MovieMode\settings.json and enables
+     Windows Startup (HKCU\...\Run\K617MovieMode with `--minimized`).
+   - Launches K617 Movie Mode into your Windows System Tray.
+   - Opens QUICK_START_GUIDE.txt in Notepad.
+
+------------------------------------------------------------------------
+OPTION B: PORTABLE USAGE (NO INSTALLER / NO STARTUP)
+------------------------------------------------------------------------
+1. Copy `portable\K617MovieMode.exe` to any folder you prefer.
+2. Double-click `K617MovieMode.exe`.
+   - Windows Startup stays OFF by default unless you explicitly enable
+     "Start with Windows" inside the app Settings panel.
+   - Settings are still written only to
+     %LOCALAPPDATA%\K617MovieMode\settings.json (nothing is written into
+     the portable folder).
+
+------------------------------------------------------------------------
+UNINSTALLATION INSTRUCTIONS
+------------------------------------------------------------------------
+Method 1 (Windows Settings):
+  1. Open Windows Settings -> Apps -> Installed Apps.
+  2. Search for "K617 Movie Mode" (or "Redragon K617 Fizz — Movie Mode").
+  3. Click Uninstall and choose whether to remove saved settings in
+     %LOCALAPPDATA%\K617MovieMode or keep them.
+
+Method 2 (Direct Uninstaller):
+  - Run `Uninstall_K617MovieMode.exe` from the Start Menu folder
+    "K617 Movie Mode" or from %LOCALAPPDATA%\Programs\K617MovieMode\.
+  - Silent CLI option:
+      Uninstall_K617MovieMode.exe --silent
+      Uninstall_K617MovieMode.exe --silent --keep-settings
+
+What Uninstallation Removes:
+  - Stops any running K617MovieMode.exe cleanly so lighting is restored.
+  - Removes HKCU\Software\Microsoft\Windows\CurrentVersion\Run\K617MovieMode.
+  - Removes HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\K617MovieMode.
+  - Removes Desktop & Start Menu shortcuts.
+  - Removes %LOCALAPPDATA%\Programs\K617MovieMode\ (and optionally
+    %LOCALAPPDATA%\K617MovieMode\).
+  - Original Redragon software is never touched during install or removal.
+
+========================================================================
